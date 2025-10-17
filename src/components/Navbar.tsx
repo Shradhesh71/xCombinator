@@ -13,7 +13,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <span className="text-xl font-light text-white">
+            <span className="text-3xl font-medium text-white">
               <span className="font-normal">x</span>Combinator
             </span>
           </Link>

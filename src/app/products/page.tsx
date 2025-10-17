@@ -94,7 +94,7 @@ export default function AmbassadorsPage() {
           <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
             <span>powered by</span>
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3">
+              {/* <div className="w-3 h-3">
                 <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
                   <rect width="24" height="24" rx="4" fill="url(#solana-gradient)"/>
                   <defs>
@@ -104,7 +104,7 @@ export default function AmbassadorsPage() {
                     </linearGradient>
                   </defs>
                 </svg>
-              </div>
+              </div> */}
               <span className="font-medium text-gray-400">SOLANA</span>
             </div>
           </div>
