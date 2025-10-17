@@ -1,103 +1,84 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { ArrowRight, Eye, Star, Code, Zap } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import XAppleIcon from '@/components/Shared/xAppleIcon';
+import BackgroundGradient from '@/components/BackgroundGradient';
+
+export default function HomePage() {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const features = useMemo(() => [
+    { icon: Eye, title: 'Expert guidance', subtitle: 'Industry leaders help scale your project' },
+    { icon: Star, title: 'Full launch support', subtitle: 'From token creation to marketing' },
+    { icon: Code, title: 'Solana native', subtitle: 'Leverage our best tools for effortless launches' }, 
+    { icon: Zap, title: 'Whale connections', subtitle: 'Instant traction with top traders and investors' },
+  ], []);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="min-h-screen pt-20 relative overflow-hidden">
+      <BackgroundGradient />
+      
+      <div className="w-full px-4 md:px-6 lg:pr-16 relative z-10">
+        
+        {/* xApple Banner */}
+        <div className="flex justify-end py-2"> 
+          <button onClick={() => setCurrentPage('products')} className="flex items-center gap-2 md:gap-3 bg-white/5 rounded-full pl-3 md:pl-4 pr-2 md:pr-3 py-1.5 md:py-2 border border-white/10 backdrop-blur-sm group hover:bg-white/10 transition-colors">
+            <div className="flex items-center gap-1.5 md:gap-2">
+              <XAppleIcon size="w-5 h-5 md:w-6 md:h-6" textSize="text-[10px] md:text-xs" /> 
+              <div className='text-left'>
+                <div className="text-xs md:text-sm font-medium text-white">xApple</div>
+                <div className="text-[10px] md:text-xs text-gray-400 hidden sm:block">Meet our latest Product!</div>
+              </div>
+            </div>
+            <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-gray-400 group-hover:text-white transition-colors group-hover:translate-x-0.5" />
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        
+        {/* Hero Section */}
+        <div className="flex flex-col justify-start pt-8 md:pt-12 px-4 md:px-8 lg:pl-44"> 
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light leading-tight md:leading-snug lg:leading-tight mb-4 md:mb-6 text-white max-w-4xl">
+            Currently, helping people <b>launch</b> on Solana
+          </h1>
+          <div className="flex items-center flex-wrap gap-x-4 md:gap-x-6 gap-y-2 mb-6 md:mb-8">
+            <span className="text-sm md:text-md text-gray-400">(-)  $X Marketcap •</span>
+            <span className="text-lg md:text-xl lg:text-2xl font-light text-white">$7,789,567.45</span>
+          </div>
+          <button
+            onClick={() => setCurrentPage('products')}
+            className="inline-flex items-center gap-2 text-xs md:text-sm text-gray-400 hover:text-white transition-colors group w-fit bg-white/5 px-3 md:px-4 py-2 rounded-lg border border-white/10"
+          >
+            View our suite of products
+            <ArrowRight className="w-3 h-3 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+        
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 pt-12 md:pt-16 px-4 md:px-8 lg:p-28 mt-12 md:mt-20 lg:mt-32 pb-20 md:pb-24">
+          {features.map((feature, index) => (
+            <div key={index} className="flex items-start gap-3">
+              <feature.icon className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
+              <div>
+                <h3 className="text-sm font-medium">
+                  <span className="text-white/90">{feature.title}</span> 
+                  <span className="text-gray-400 block text-xs mt-1 leading-snug">{feature.subtitle}</span>
+                </h3>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Powered by Solana Footer */}
+        <div className="fixed bottom-0 left-0 right-0 py-4 text-center">
+          <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
+            <span>powered by</span>
+            <div className="flex items-center gap-1">
+              {/* <div className="w-4 h-4 bg-gradient-to-br from-purple-500 to-green-400 rounded"></div> */}
+              <span className="font-medium text-gray-400">SOLANA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
